@@ -1,0 +1,19 @@
+from django.contrib.auth import get_user_model
+from .models import Post
+from .serializers import PostSerializer,UserSerializer
+from .permissions import IsauthorOrReadyOnly
+from rest_framework import viewsets
+# Create your views here.
+
+class PostViewSet(viewsets.ModelViewSet):
+  permission_classes=(IsauthorOrReadyOnly,)
+  queryset=Post.objects.all()
+  serializer_class= PostSerializer 
+
+
+
+class UserViewSet(viewsets.ModelViewSet):
+  queryset= get_user_model().objects.all()
+  serializer_class= UserSerializer
+  
+
